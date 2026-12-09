@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FDF 2027 | El festival más duro de España</title>
+  <meta name="description" content="FDF 2027. 30 y 31 de julio en Villalpardo. Entradas a la venta.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#1B46D4">
+  <link rel="icon" type="image/png" sizes="48x48" href="img/icono-48.png?v=1">
+  <link rel="apple-touch-icon" href="img/icono-180.png?v=1">
+
+  <!-- Titulares en Block W1G (Adobe Fonts, sin subir archivos de fuente). Anton solo como reserva: ver PENDIENTES.md -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/estilos.css?v=49">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <!-- Formas del cartel, para reutilizarlas con <use> -->
+  <svg class="formas-base" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="f-descarga" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/>
+    </symbol>
+    <symbol id="f-flecha" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/>
+    </symbol>
+  </svg>
+
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera" id="cabecera">
+    <div class="cabecera__barra">
+      <a class="cabecera__logo" href="#inicio" aria-label="FDF, volver arriba">
+        <img src="img/marca/logo-fdf27-sticker.svg?v=1" alt="FDF" width="894" height="623">
+      </a>
+      <nav class="cabecera__nav" id="menu" aria-label="Principal">
+        <div class="cabecera__fondo" aria-hidden="true">
+          <img class="cabecera__forma cabecera__forma--1" src="img/formas/asterisco_degradado_lima_azul.svg?v=1" alt="">
+          <img class="cabecera__forma cabecera__forma--2" src="img/formas/muelle_blanco.svg?v=1" alt="">
+          <img class="cabecera__forma cabecera__forma--3" src="img/formas/estrella4_azul.svg?v=1" alt="">
+        </div>
+        <a class="cabecera__enlace" href="#cartel" style="--m:0"><span>Cartel</span></a>
+        <a class="cabecera__enlace" href="#info" style="--m:1"><span>Info</span></a>
+        <a class="cabecera__enlace cabecera__cta" href="entradas/" style="--m:2"><span>Entradas</span></a>
+        <p class="cabecera__dato" style="--m:3">30 y 31 de julio · Villalpardo</p>
+      </nav>
+      <button class="cabecera__menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- 1. Portada -->
+    <section class="portada" id="inicio">
+      <div class="decorado" aria-hidden="true">
+        <img class="forma forma--gira portada__asterisco" src="img/formas/asterisco_degradado_lima_azul.svg?v=1" alt="" aria-hidden="true">
+        <img class="forma portada__espiral" src="img/formas/muelle_blanco.svg?v=1" alt="" aria-hidden="true">
+        <img class="forma portada__destello" src="img/formas/estrella4_azul.svg?v=1" alt="" aria-hidden="true">
+      </div>
+
+      <div class="contenedor portada__rejilla">
+        <h1 class="solo-lectores">El festival más duro de España</h1>
+
+        <!-- Pieza animada del cartel (vídeo oficial "EL FESTIVAL MAS DURO DE ESPAÑA"). Se reproduce una vez
+             al entrar y se queda en la imagen final. Si el navegador no deja reproducirlo, o con
+             "reducir movimiento", js/app.js pone la imagen fija (data-foto). -->
+        <div class="cartelon" data-cartelon data-foto="img/festival-mas-duro.webp?v=1">
+          <video class="cartelon__video" autoplay muted playsinline preload="auto" poster="img/festival-mas-duro-inicio.webp?v=1" width="1080" height="1350" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback>
+            <source src="video/festival-mas-duro-movil.mp4?v=1" type="video/mp4" media="(max-width: 700px)">
+            <source src="video/festival-mas-duro.mp4?v=1" type="video/mp4">
+          </video>
+          <noscript><style>.cartelon__video { display: none; }</style><img class="cartelon__foto" src="img/festival-mas-duro.webp?v=1" alt="" width="1080" height="1350"></noscript>
+        </div>
+
+        <!-- Pieza de fechas, como una pieza del cartel: letras a todo el ancho sobre lima -->
+        <aside class="fecha" aria-label="Fechas y lugar" data-revela>
+          <p class="fecha__nota">FDF 2027</p>
+          <p class="titular titular--azul fecha__titular" data-ajusta>
+            <span class="solo-lectores">30 y 31 de julio de 2027, Villalpardo</span>
+            <!-- En móvil la fecha va en una línea, para que todo entre en la primera pantalla; en escritorio, en dos -->
+            <span class="linea fecha__dia fecha__dia--una" aria-hidden="true" style="--i:0">30 Y 31 DE JULIO</span>
+            <span class="linea fecha__dia fecha__dia--dos" aria-hidden="true" style="--i:0">30 Y 31</span>
+            <span class="linea fecha__dia fecha__dia--dos fecha__mes" aria-hidden="true" style="--i:1">DE JULIO</span>
+            <span class="linea fecha__lugar" aria-hidden="true" style="--i:2">VILLALPARDO</span>
+          </p>
+        </aside>
+
+        <!-- Pieza de la cuenta atrás. En escritorio, letras de cartel: los días en grande y debajo horas, minutos
+             y segundos. En móvil, una sola línea pegada a la pieza de fechas. Sin casillas. -->
+        <div class="cuenta" id="cuenta" role="timer" aria-label="Cuenta atrás hasta el festival" data-revela>
+          <div class="cuenta__pieza" aria-hidden="true">
+            <p class="fecha__nota cuenta__nota">Faltan</p>
+            <p class="titular titular--lima cuenta__titular" data-ajusta>
+              <span class="linea" style="--i:3" data-unidad="dias" data-plano>000</span>
+              <span class="linea" style="--i:4">DÍAS</span>
+            </p>
+            <p class="cuenta__resto">
+              <span class="cuenta__tramo"><span class="cuenta__num" data-unidad="horas">00</span><span class="cuenta__nombre">h</span></span>
+              <span class="cuenta__tramo"><span class="cuenta__num" data-unidad="min">00</span><span class="cuenta__nombre">min</span></span>
+              <span class="cuenta__tramo"><span class="cuenta__num" data-unidad="seg">00</span><span class="cuenta__nombre">s</span></span>
+            </p>
+          </div>
+          <div class="cuenta__franja" data-ajusta>
+            <p class="linea cuenta__linea" style="--i:3">
+              <span class="cuenta__falta">Faltan</span>
+              <span class="cuenta__tramo"><span class="cuenta__num" data-unidad="dias">000</span><span class="cuenta__nombre">días</span></span>
+              <span class="cuenta__tramo"><span class="cuenta__num" data-unidad="horas">00</span><span class="cuenta__nombre">h</span></span>
+              <span class="cuenta__tramo"><span class="cuenta__num" data-unidad="min">00</span><span class="cuenta__nombre">min</span></span>
+              <span class="cuenta__tramo"><span class="cuenta__num" data-unidad="seg">00</span><span class="cuenta__nombre">s</span></span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Pieza de venta: cuándo salen las entradas y el botón de comprar. En móvil cierra la columna; en escritorio
+             es una franja bajo las tres piezas. Al abrir la venta hay que quitar la fecha (ver PENDIENTES.md) -->
+        <aside class="pventa" aria-label="Venta de entradas">
+          <p class="titular titular--lima pventa__titular" data-ajusta>
+            <span class="solo-lectores">Entradas a la venta el lunes 14 a las 19:00 h</span>
+            <span class="linea" aria-hidden="true" style="--i:0">A LA VENTA</span>
+            <span class="linea pventa__cuando" aria-hidden="true" style="--i:1">LUNES 14 A LAS 19:00H</span>
+          </p>
+          <a class="boton boton--lima boton--ancho" href="entradas/">Comprar entradas</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. En ediciones anteriores -->
+    <section class="seccion antes" id="anteriores" data-cresta>
+      <div class="decorado" aria-hidden="true">
+        <img class="forma forma--gira antes__asterisco" src="img/formas/flor_degradado.svg?v=1" alt="" aria-hidden="true">
+      </div>
+
+      <div class="contenedor">
+        <div class="antes__cabecera">
+          <h2 class="titular titular--lima antes__titular" data-ajusta data-revela>
+            <span class="solo-lectores">En ediciones anteriores</span>
+            <span class="linea" aria-hidden="true" style="--i:0">EN EDICIONES</span>
+            <span class="linea" aria-hidden="true" style="--i:1">ANTERIORES</span>
+          </h2>
+        </div>
+
+        <ul class="muro">
+          <li class="muro__foto">
+            <figure>
+              <img src="img/anteriores/quevedo.webp?v=1" alt="Quevedo, FDF 2022" width="560" height="700" loading="lazy" decoding="async">
+              <figcaption class="muro__pie"><span class="muro__nombre">Quevedo</span><span class="muro__ano">2022</span></figcaption>
+            </figure>
+          </li>
+          <li class="muro__foto">
+            <figure>
+              <img src="img/anteriores/omar-montes.webp?v=1" alt="Omar Montes, FDF 2022" width="560" height="700" loading="lazy" decoding="async">
+              <figcaption class="muro__pie"><span class="muro__nombre">Omar Montes</span><span class="muro__ano">2022</span></figcaption>
+            </figure>
+          </li>
+          <li class="muro__foto">
+            <figure>
+              <img src="img/anteriores/ptazeta.webp?v=1" alt="Ptazeta, FDF 2022" width="560" height="700" loading="lazy" decoding="async">
+              <figcaption class="muro__pie"><span class="muro__nombre">Ptazeta</span><span class="muro__ano">2022</span></figcaption>
+            </figure>
+          </li>
+          <li class="muro__foto">
+            <figure>
+              <img src="img/anteriores/saiko.webp?v=1" alt="Saiko, FDF 2022" width="560" height="700" loading="lazy" decoding="async">
+              <figcaption class="muro__pie"><span class="muro__nombre">Saiko</span><span class="muro__ano">2022</span></figcaption>
+            </figure>
+          </li>
+          <li class="muro__foto">
+            <figure>
+              <img src="img/anteriores/jhayco.webp?v=1" alt="Jhayco, FDF 2023 y 2025" width="560" height="700" loading="lazy" decoding="async">
+              <figcaption class="muro__pie"><span class="muro__nombre">Jhayco</span><span class="muro__ano">2023 y 2025</span></figcaption>
+            </figure>
+          </li>
+          <li class="muro__foto">
+            <figure>
+              <img src="img/anteriores/dei-v.webp?v=1" alt="Dei V, FDF 2024" width="560" height="700" loading="lazy" decoding="async">
+              <figcaption class="muro__pie"><span class="muro__nombre">Dei V</span><span class="muro__ano">2024</span></figcaption>
+            </figure>
+          </li>
+          <li class="muro__foto">
+            <figure>
+              <img src="img/anteriores/jc-reyes.webp?v=1" alt="JC Reyes, FDF 2024" width="560" height="700" loading="lazy" decoding="async">
+              <figcaption class="muro__pie"><span class="muro__nombre">JC Reyes</span><span class="muro__ano">2024</span></figcaption>
+            </figure>
+          </li>
+          <li class="muro__foto">
+            <figure>
+              <img src="img/anteriores/omar-courtz.webp?v=1" alt="Omar Courtz, FDF 2025" width="560" height="700" loading="lazy" decoding="async">
+              <figcaption class="muro__pie"><span class="muro__nombre">Omar Courtz</span><span class="muro__ano">2025</span></figcaption>
+            </figure>
+          </li>
+          <li class="muro__foto">
+            <figure>
+              <img src="img/anteriores/de-la-rose.webp?v=1" alt="De La Rose, FDF 2025" width="560" height="700" loading="lazy" decoding="async">
+              <figcaption class="muro__pie"><span class="muro__nombre">De La Rose</span><span class="muro__ano">2025</span></figcaption>
+            </figure>
+          </li>
+          <li class="muro__foto">
+            <figure>
+              <img src="img/anteriores/lucho-rk.webp?v=1" alt="Lucho RK, FDF 2026" width="560" height="700" loading="lazy" decoding="async">
+              <figcaption class="muro__pie"><span class="muro__nombre">Lucho RK</span><span class="muro__ano">2026</span></figcaption>
+            </figure>
+          </li>
+          <li class="muro__foto">
+            <figure>
+              <img src="img/anteriores/la-pantera.webp?v=1" alt="La Pantera, FDF 2026" width="560" height="700" loading="lazy" decoding="async">
+              <figcaption class="muro__pie"><span class="muro__nombre">La Pantera</span><span class="muro__ano">2026</span></figcaption>
+            </figure>
+          </li>
+          <li class="muro__foto">
+            <figure>
+              <img src="img/anteriores/xiyo-fernandezz.webp?v=1" alt="Xiyo y Fernandezz, FDF 2026" width="540" height="675" loading="lazy" decoding="async">
+              <figcaption class="muro__pie"><span class="muro__nombre">Xiyo &amp; Fernandezz</span><span class="muro__ano">2026</span></figcaption>
+            </figure>
+          </li>
+          <li class="muro__foto">
+            <figure>
+              <img src="img/anteriores/l0rna.webp?v=1" alt="L0rna, FDF 2026" width="560" height="700" loading="lazy" decoding="async">
+              <figcaption class="muro__pie"><span class="muro__nombre">L0rna</span><span class="muro__ano">2026</span></figcaption>
+            </figure>
+          </li>
+          <li class="muro__foto">
+            <figure>
+              <img src="img/anteriores/kristina.webp?v=1" alt="Kristina, FDF 2026" width="560" height="700" loading="lazy" decoding="async">
+              <figcaption class="muro__pie"><span class="muro__nombre">Kristina</span><span class="muro__ano">2026</span></figcaption>
+            </figure>
+          </li>
+          <li class="muro__foto">
+            <figure>
+              <img src="img/anteriores/kidd-keo.webp?v=1" alt="Kidd Keo, FDF 2026" width="514" height="642" loading="lazy" decoding="async">
+              <figcaption class="muro__pie"><span class="muro__nombre">Kidd Keo</span><span class="muro__ano">2026</span></figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. Lema: va justo después del muro de ediciones anteriores y antes del cartel de 2027 -->
+    <section class="seccion lema" aria-label="Las leyendas nunca mueren">
+      <div class="lema__cartel">
+        <p class="lema__edicion">FDF 2027</p>
+        <p class="titular lema__titular" data-ajusta data-revela>
+          <span class="solo-lectores">Las leyendas nunca mueren</span>
+          <span class="linea lema__linea--1" aria-hidden="true" style="--i:0">LAS LEYENDAS</span>
+          <span class="linea lema__linea--2" aria-hidden="true" style="--i:1">NUNCA</span>
+          <span class="linea lema__linea--3" aria-hidden="true" style="--i:2">MUEREN</span>
+        </p>
+        <p class="lema__cierre">NO PODIAMOS FALLAR.</p>
+      </div>
+    </section>
+
+    <!-- 4. Cartel de 2027: aún sin artistas anunciados, las piezas van pixeladas -->
+    <section class="seccion artistas" id="cartel">
+      <div class="decorado" aria-hidden="true">
+        <img class="forma artistas__circulo" src="img/formas/circulo_azul.svg?v=1" alt="">
+        <img class="forma forma--gira artistas__asterisco" src="img/formas/asterisco_azul.svg?v=1" alt="" aria-hidden="true">
+      </div>
+
+      <div class="contenedor artistas__rejilla">
+        <h2 class="titular titular--azul artistas__titular" data-ajusta data-revela>
+          <span class="solo-lectores">Cartel 2027, próximamente</span>
+          <span class="linea" aria-hidden="true" style="--i:0">CARTEL 2027</span>
+          <span class="linea" aria-hidden="true" style="--i:1">PRÓXIMAMENTE</span>
+        </h2>
+
+        <ul class="artistas__lista">
+          <li class="pieza" style="--giro:-2.5deg">
+            <img src="img/por-anunciar-1.webp?v=1" alt="Artista por anunciar" width="646" height="814" loading="lazy" decoding="async">
+          </li>
+          <li class="pieza" style="--giro:1.8deg">
+            <img src="img/por-anunciar-2.webp?v=1" alt="Artista por anunciar" width="646" height="814" loading="lazy" decoding="async">
+          </li>
+          <li class="pieza pieza--pronto" style="--giro:-1.2deg">
+            <svg class="pieza__lineas" viewBox="0 0 320 400" preserveAspectRatio="none" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M-20 40c60-40 110 30 170 0s120-50 190 10"/>
+                <path d="M-20 80c70-45 120 35 180 5s110-55 180 15"/>
+                <path d="M-20 125c80-50 130 40 190 10s100-60 170 20"/>
+                <path d="M-20 175c90-55 140 45 200 15s90-65 160 25"/>
+                <path d="M-20 230c100-60 150 50 210 20s80-70 150 30"/>
+                <path d="M-20 290c110-65 160 55 220 25s70-75 140 35"/>
+                <path d="M-20 350c120-70 170 60 230 30s60-80 130 40"/>
+              </g>
+            </svg>
+            <img class="forma pieza__asterisco" src="img/formas/arco_lima.svg?v=1" alt="" aria-hidden="true">
+            <p class="pieza__texto titular titular--borde" data-ajusta>
+              <span class="linea">PRIMEROS</span>
+              <span class="linea">ARTISTAS</span>
+            </p>
+            <p class="pieza__nota">Muy pronto</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- La sección "Entradas a la venta" se quitó de la portada: la venta va en la pieza de arriba y en entradas/ -->
+
+    <!-- 5. Info práctica. Info y dudas van juntas: debajo vienen el chat y las preguntas frecuentes -->
+    <section class="seccion info" id="info">
+      <div class="decorado" aria-hidden="true">
+        <img class="forma forma--gira info__asterisco" src="img/formas/asterisco_degradado_lima_azul.svg?v=1" alt="" aria-hidden="true">
+      </div>
+
+      <div class="contenedor">
+        <h2 class="titular titular--lima info__titular" data-revela>
+          <span class="linea" style="--i:0">INFO PRÁCTICA</span>
+        </h2>
+
+        <div class="info__rejilla">
+          <article class="bloque bloque--lima bloque--cuando">
+            <h3 class="bloque__titulo">Cuándo</h3>
+            <p class="bloque__dato">30 Y 31<br>DE JULIO</p>
+            <p class="bloque__nota">Edición 2027</p>
+          </article>
+
+          <article class="bloque bloque--cielo bloque--donde">
+            <h3 class="bloque__titulo">Dónde</h3>
+            <p class="bloque__dato">VILLALPARDO</p>
+            <p class="bloque__nota">Acceso al recinto: Calle Onesimo Redondo, 51, 16270 Villalpardo, Cuenca</p>
+            <a class="enlace" href="https://www.google.com/maps?cid=12374766252660328143" target="_blank" rel="noopener">
+              Ver el acceso en el mapa
+              <svg class="enlace__icono" aria-hidden="true"><use href="#f-flecha"/></svg>
+            </a>
+          </article>
+
+          <article class="bloque bloque--linea bloque--menores">
+            <div class="bloque__texto">
+              <h3 class="bloque__titulo">Menores</h3>
+              <p class="bloque__dato">AUTORIZACIÓN DE MENORES</p>
+              <p class="bloque__nota bloque__nota--suave">Se entrega rellenada y firmada en la puerta del recinto.</p>
+            </div>
+            <a class="boton boton--lima" href="docs/autorizacion-menores-fdf-2027.pdf" download="Autorizacion-menores-FDF-2027.pdf">
+              Descargar autorización
+              <svg class="boton__icono" aria-hidden="true"><use href="#f-descarga"/></svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Dudas: el chat va justo debajo de la info y, después, las preguntas frecuentes.
+         De aquí saca el chat lo que sabe (lib/conocimiento.js): si se cambia una respuesta, hay que reiniciar el servidor. -->
+    <section class="seccion faq" id="dudas" data-faq>
+      <div class="contenedor">
+        <section class="consulta" id="consulta" aria-labelledby="consulta-titulo">
+          <div class="consulta__cabecera">
+            <h2 class="titular titular--lima consulta__titulo" id="consulta-titulo" data-ajusta>
+              <span class="solo-lectores">Consulta tu duda aquí</span>
+              <span class="linea" aria-hidden="true">CONSULTA TU DUDA AQUÍ</span>
+            </h2>
+            <p class="consulta__ayuda">Escribe tu pregunta y te contestamos al momento.</p>
+          </div>
+
+          <div class="consulta__charla" role="log" aria-live="polite" aria-label="Conversación"></div>
+
+          <form class="consulta__form" autocomplete="off">
+            <label class="solo-lectores" for="consulta-campo">Tu pregunta</label>
+            <textarea id="consulta-campo" rows="3" maxlength="400" enterkeyhint="send" placeholder="Escribe aquí tu duda"></textarea>
+            <div class="consulta__pie">
+              <p class="consulta__aviso">Te contesta una IA con la información oficial del festival. No escribas datos personales.</p>
+              <button class="boton boton--lima" type="submit">Preguntar</button>
+            </div>
+          </form>
+        </section>
+
+        <h2 class="titular titular--azul faq__titular" id="preguntas" data-ajusta data-revela>
+          <span class="solo-lectores">Preguntas frecuentes</span>
+          <span class="linea" aria-hidden="true" style="--i:0">PREGUNTAS</span>
+          <span class="linea" aria-hidden="true" style="--i:1">FRECUENTES</span>
+        </h2>
+      </div>
+
+      <div class="contenedor faq__rejilla">
+
+        <aside class="faq__panel" aria-label="Filtrar por tema">
+          <div class="faq__temas" role="group" aria-label="Temas">
+          <button class="tema" type="button" data-tema="todas" aria-pressed="true">Todas <span class="tema__n">21</span></button>
+          <button class="tema" type="button" data-tema="entradas" aria-pressed="false">Entradas <span class="tema__n">6</span></button>
+          <button class="tema" type="button" data-tema="menores" aria-pressed="false">Menores <span class="tema__n">3</span></button>
+          <button class="tema" type="button" data-tema="fechas" aria-pressed="false">Fechas y lugar <span class="tema__n">3</span></button>
+          <button class="tema" type="button" data-tema="comida" aria-pressed="false">Comida y bebida <span class="tema__n">1</span></button>
+          <button class="tema" type="button" data-tema="pagos" aria-pressed="false">Pagos <span class="tema__n">1</span></button>
+          <button class="tema" type="button" data-tema="seguridad" aria-pressed="false">Seguridad <span class="tema__n">4</span></button>
+          <button class="tema" type="button" data-tema="llegar" aria-pressed="false">Cómo llegar <span class="tema__n">2</span></button>
+          <button class="tema" type="button" data-tema="contacto" aria-pressed="false">Contacto <span class="tema__n">1</span></button>
+          </div>
+        </aside>
+
+        <div class="faq__lista">
+          <section class="faq__grupo" data-tema="entradas" aria-labelledby="g-entradas">
+            <h2 class="faq__grupo-titulo" id="g-entradas">Entradas <span class="faq__grupo-n">6</span></h2>
+            <details class="pregunta">
+              <summary><span class="pregunta__texto">¿Dónde compro mi entrada?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
+              <div class="pregunta__respuesta"><p>Las entradas salen a la venta el lunes 14 de diciembre a las 19:00 h, en esta misma web, la oficial del festival.</p></div>
+            </details>
+            <details class="pregunta">
+              <summary><span class="pregunta__texto">¿Las entradas y los abonos son nominativos?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
+              <div class="pregunta__respuesta"><p>Sí, son nominativos.</p></div>
+            </details>
+            <details class="pregunta">
+              <summary><span class="pregunta__texto">¿Puedo cambiar el nombre o los datos de mi entrada?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
+              <div class="pregunta__respuesta"><p>Sí. Se puede cambiar contratando el servicio de cambio de nombre.</p></div>
+            </details>
+            <details class="pregunta">
+              <summary><span class="pregunta__texto">¿Puedo salir del recinto y volver a entrar?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
+              <div class="pregunta__respuesta"><p>Una vez entras al recinto tienes todo tipo de servicios. Si deseas volver a salir, puedes contratar el bono reacceso.</p></div>
+            </details>
+            <details class="pregunta">
+              <summary><span class="pregunta__texto">¿Llevo la entrada en el móvil o impresa?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
+              <div class="pregunta__respuesta"><p>Ambas son válidas: en el móvil o impresa.</p></div>
+            </details>
+            <details class="pregunta">
+              <summary><span class="pregunta__texto">Tengo un problema con mi entrada, ¿qué hago?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
+              <div class="pregunta__respuesta"><p>Escribe a <a class="enlace" href="mailto:festivaldefiestas@gmail.com">festivaldefiestas@gmail.com</a>.</p></div>
+            </details>
+          </section>
+          <section class="faq__grupo" data-tema="menores" aria-labelledby="g-menores">
+            <h2 class="faq__grupo-titulo" id="g-menores">Menores <span class="faq__grupo-n">3</span></h2>
+            <details class="pregunta">
+              <summary><span class="pregunta__texto">¿Pueden entrar menores de edad?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
+              <div class="pregunta__respuesta"><p>De 0 a 15 años, con autorización y acompañados por una persona mayor de 18 años.</p><p>De 16 y 17 años pueden entrar solos, con autorización firmada por su tutor legal.</p><p>La autorización se entrega rellenada y firmada en la puerta del recinto, junto con la fotocopia del DNI, NIE o pasaporte de quien la firma.</p><p><a class="enlace" href="docs/autorizacion-menores-fdf-2027.pdf" download="Autorizacion-menores-FDF-2027.pdf">Descargar la autorización (PDF)<svg class="enlace__icono" aria-hidden="true"><use href="#f-flecha"/></svg></a></p></div>
+            </details>
+            <details class="pregunta">
+              <summary><span class="pregunta__texto">¿El acompañante tiene que ser el tutor legal?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
+              <div class="pregunta__respuesta"><p>No. Puede ser cualquier persona mayor de 18 años autorizada por el tutor legal.</p></div>
+            </details>
+            <details class="pregunta">
+              <summary><span class="pregunta__texto">¿Una misma persona puede acompañar a varios menores?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
+              <div class="pregunta__respuesta"><p>Sí.</p></div>
+            </details>
+          </section>
+          <section class="faq__grupo" data-tema="fechas" aria-labelledby="g-fechas">
+            <h2 class="faq__grupo-titulo" id="g-fechas">Fechas y lugar <span class="faq__grupo-n">3</span></h2>
+            <details class="pregunta">
+              <summary><span class="pregunta__texto">¿Cuándo es el FDF 2027?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
+              <div class="pregunta__respuesta"><p>El 30 y 31 de julio de 2027.</p></div>
+            </details>
+            <details class="pregunta">
+              <summary><span class="pregunta__texto">¿Dónde se celebra?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
+              <div class="pregunta__respuesta"><p>En Villalpardo (Cuenca).</p><p>El acceso al recinto está en Calle Onesimo Redondo, 51, 16270 Villalpardo, Cuenca.</p><p><a class="enlace" href="https://www.google.com/maps?cid=12374766252660328143" target="_blank" rel="noopener">Ver el acceso al recinto en el mapa<svg class="enlace__icono" aria-hidden="true"><use href="#f-flecha"/></svg></a></p></div>
+            </details>
+            <details class="pregunta">
+              <summary><span class="pregunta__texto">¿A qué hora abre el recinto?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
+              <div class="pregunta__respuesta"><p>Pendiente de confirmar. La estimación es de 19:00 a 10:00 de la mañana.</p></div>
+            </details>
+          </section>
+          <section class="faq__grupo" data-tema="comida" aria-labelledby="g-comida">
+            <h2 class="faq__grupo-titulo" id="g-comida">Comida y bebida <span class="faq__grupo-n">1</span></h2>
+            <details class="pregunta">
+              <summary><span class="pregunta__texto">¿Puedo entrar con comida o bebida de fuera?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
+              <div class="pregunta__respuesta"><p>No, no está permitido acceder con comida y bebida al tratarse de un evento gastromusical.</p><p>Excepciones: intolerancias, medicamentos, etc.</p></div>
+            </details>
+          </section>
+          <section class="faq__grupo" data-tema="pagos" aria-labelledby="g-pagos">
+            <h2 class="faq__grupo-titulo" id="g-pagos">Pagos <span class="faq__grupo-n">1</span></h2>
+            <details class="pregunta">
+              <summary><span class="pregunta__texto">¿Cómo se paga dentro del recinto?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
+              <div class="pregunta__respuesta"><p>Se puede pagar tanto con tarjeta como en efectivo.</p></div>
+            </details>
+          </section>
+          <section class="faq__grupo" data-tema="seguridad" aria-labelledby="g-seguridad">
+            <h2 class="faq__grupo-titulo" id="g-seguridad">Seguridad <span class="faq__grupo-n">4</span></h2>
+            <details class="pregunta">
+              <summary><span class="pregunta__texto">¿Hay seguridad dentro del recinto?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
+              <div class="pregunta__respuesta"><p>Hay un amplio dispositivo de seguridad repartido por todo el recinto.</p></div>
+            </details>
+            <details class="pregunta">
+              <summary><span class="pregunta__texto">¿Habrá equipo sanitario?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
+              <div class="pregunta__respuesta"><p>Sí. Hay un dispositivo sanitario señalizado, con médicos, enfermeros, etc.</p></div>
+            </details>
+            <details class="pregunta">
+              <summary><span class="pregunta__texto">¿Qué no puedo llevar al recinto?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
+              <div class="pregunta__respuesta"><p>No se puede acceder con:</p><ul><li>Armas de cualquier tipo, armas blancas y objetos punzantes o cortantes.</li><li>Objetos contundentes o que puedan usarse como arma.</li><li>Envases de vidrio, latas y botellas.</li><li>Comida y bebida de fuera, salvo intolerancias, medicamentos, etc.</li><li>Drogas y sustancias ilegales.</li><li>Pirotecnia, bengalas, petardos y material inflamable.</li><li>Punteros láser.</li><li>Drones.</li></ul><p>El personal de seguridad puede retirar cualquier otro objeto que considere peligroso.</p></div>
+            </details>
+            <details class="pregunta">
+              <summary><span class="pregunta__texto">¿Hay derecho de admisión?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
+              <div class="pregunta__respuesta"><p>Sí. La organización se reserva el derecho de admisión.</p></div>
+            </details>
+          </section>
+          <section class="faq__grupo" data-tema="llegar" aria-labelledby="g-llegar">
+            <h2 class="faq__grupo-titulo" id="g-llegar">Cómo llegar <span class="faq__grupo-n">2</span></h2>
+            <details class="pregunta">
+              <summary><span class="pregunta__texto">¿Hay autobuses al festival?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
+              <div class="pregunta__respuesta"><p>Sí. Habrá más de 2.000 plazas de bus (récord), que saldrán a la venta más adelante.</p></div>
+            </details>
+            <details class="pregunta">
+              <summary><span class="pregunta__texto">¿Hay aparcamiento?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
+              <div class="pregunta__respuesta"><p>Sí. Al acceder al pueblo, el dispositivo de seguridad y miembros de Protección Civil te irán guiando hasta el parking más cercano.</p></div>
+            </details>
+          </section>
+          <section class="faq__grupo" data-tema="contacto" aria-labelledby="g-contacto">
+            <h2 class="faq__grupo-titulo" id="g-contacto">Contacto <span class="faq__grupo-n">1</span></h2>
+            <details class="pregunta">
+              <summary><span class="pregunta__texto">¿Cómo contacto con la organización?</span><span class="pregunta__mas" aria-hidden="true"></span></summary>
+              <div class="pregunta__respuesta"><p>Escribe a <a class="enlace" href="mailto:festivaldefiestas@gmail.com">festivaldefiestas@gmail.com</a>.</p></div>
+            </details>
+          </section>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 7. Contacto -->
+    <section class="seccion info ayuda">
+      <div class="contenedor ayuda__rejilla">
+        <h2 class="titular titular--lima ayuda__titular" data-revela><span class="linea" style="--i:0">¿NO ENCUENTRAS</span><span class="linea" style="--i:1">TU RESPUESTA?</span></h2>
+        <div class="bloque bloque--linea ayuda__bloque">
+          <h3 class="bloque__titulo">Contacto</h3>
+          <p class="ayuda__texto">Escríbenos a <strong>festivaldefiestas@gmail.com</strong>.</p>
+          <a class="boton boton--lima" href="mailto:festivaldefiestas@gmail.com">Escribir un correo</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 8. Pie -->
+  <footer class="pie">
+    <div class="contenedor pie__rejilla">
+      <a class="pie__logo" href="#inicio" aria-label="FDF, volver arriba">
+        <img src="img/marca/logo-fdf27-sticker.svg?v=1" alt="FDF" width="894" height="623" loading="lazy" decoding="async">
+      </a>
+      <div class="pie__datos">
+        <p class="pie__fecha">30 y 31 de julio de 2027</p>
+        <p class="pie__lugar">Villalpardo</p>
+      </div>
+      <nav class="pie__nav" aria-label="Pie">
+        <a href="#cartel">Cartel</a>
+        <a href="entradas/">Entradas</a>
+        <a href="#info">Info</a>
+        <a href="https://www.instagram.com/festivaldefiestas/" target="_blank" rel="noopener">Instagram</a>
+        <a href="mailto:festivaldefiestas@gmail.com">festivaldefiestas@gmail.com</a>
+      </nav>
+    </div>
+    <div class="contenedor pie__base">
+      <p>FDF 2027</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js?v=21" defer></script>
+  <!-- Muro de ediciones anteriores con relieve. Sin WebGL o con "reducir movimiento" se queda el muro normal -->
+  <script src="js/cresta.js?v=10" defer></script>
+</body>
+</html>

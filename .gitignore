@@ -1,0 +1,23 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+node_modules/
+.vercel/
+# Copia de seguridad de cambios de otro proyecto: no es de esta web
+referencia/entradon-*.patch
+# Vídeos originales que pasa Vidal: pesan mucho; a la web va la versión ligera de public/video
+referencia/*.mp4
+# Entregables que se generan con herramientas/generar-kit-estetica.sh
+entregables/
+
+# Archivos fantasma que crea macOS en el disco externo
+._*
+# Configuración local de Claude
+.claude/
+# Repositorio público (GitHub Pages): las notas internas, las herramientas y las referencias no se suben
+PENDIENTES.md
+DESIGN.md
+LEEME.md
+referencia/
+herramientas/

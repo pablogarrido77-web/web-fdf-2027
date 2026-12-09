@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/duda.js": {
+      "includeFiles": "public/index.html"
+    }
+  }
+}

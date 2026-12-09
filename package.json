@@ -1,0 +1,11 @@
+{
+  "name": "webfdf",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node servidor.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0"
+  }
+}

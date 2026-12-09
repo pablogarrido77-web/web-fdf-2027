@@ -1,0 +1,39 @@
+# Publica la carpeta public/ en GitHub Pages con cada commit a main.
+# Es una vista previa para revisar el diseño: se marca para que los buscadores no la indexen.
+# El chat de dudas (api/) no funciona aquí: Pages solo sirve páginas.
+name: Publicar vista previa
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar la web
+        run: |
+          cp -R public _site
+          find _site -name '._*' -delete
+          find _site -name '*.html' -exec sed -i 's#<head>#<head>\n  <meta name="robots" content="noindex, nofollow">#' {} +
+          printf 'User-agent: *\nDisallow: /\n' > _site/robots.txt
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: despliegue
+        uses: actions/deploy-pages@v4
