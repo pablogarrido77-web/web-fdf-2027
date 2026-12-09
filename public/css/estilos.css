@@ -1,9 +1,7 @@
 /* FDF 2027
    Sistema visual FDF27 (kit de marca: colores, BlockW1G, logo, formas y grano).
-   Tipografía: Block W1G es de Adobe Fonts. NO se suben los archivos de la fuente a la web:
-   cuando haya proyecto web en Adobe Fonts, poner arriba del todo
-   @import url("https://use.typekit.net/XXXXXXX.css");  y añadir su nombre de familia a --f-titular / --f-sticker.
-   Mientras tanto se usa la fuente instalada en el ordenador (local) y, si no está, Anton.
+   Tipografía: Block W1G Extra Condensed (titulares) y Condensed (stickers), servidas desde fonts/ en woff2.
+   El estudio tiene los derechos de uso (confirmado el 9/12/2026). Anton queda de reserva mientras cargan.
    Regla de esquinas: botones 16, celdas 14, tarjetas 24, barra 20, secciones 36. */
 
 :root {
@@ -43,8 +41,8 @@
   --foco: var(--indigo);
 }
 
-@font-face { font-family: "FDF Titular"; src: local("Block W1G Extra Condensed"), local("BlockW1G-ExtraCn"); font-display: swap; }
-@font-face { font-family: "FDF Sticker"; src: local("Block W1G Condensed"), local("BlockW1G-Condensed"); font-display: swap; }
+@font-face { font-family: "FDF Titular"; src: url("../fonts/blockw1g-extracn.woff2?v=1") format("woff2"); font-display: swap; }
+@font-face { font-family: "FDF Sticker"; src: url("../fonts/blockw1g-condensed.woff2?v=1") format("woff2"); font-display: swap; }
 
 *, *::before, *::after { box-sizing: border-box; }
 
