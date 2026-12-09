@@ -502,6 +502,45 @@
   }
 
 
+
+  /* ---- Portada en escena: --p (0 a 1) es lo que se ha bajado dentro de la portada; --mx / --my, el ratón.
+     Se suavizan para que el parallax vaya fino aunque la rueda del ratón vaya a saltos. ---- */
+  var escena = document.querySelector('[data-escena]');
+  if (escena) {
+    /* Los flotantes entran cuando ya ha salido el titular */
+    setTimeout(function () { escena.classList.add('escena--lista'); }, sinMovimiento ? 0 : 900);
+  }
+  if (escena && !sinMovimiento) {
+    var meta = { p: 0, mx: 0, my: 0 }, va = { p: 0, mx: 0, my: 0 }, girando = false;
+    var medir = function () {
+      var r = escena.getBoundingClientRect();
+      var recorrido = escena.offsetHeight - window.innerHeight;
+      meta.p = recorrido > 0 ? Math.max(0, Math.min(1, -r.top / recorrido)) : 1;
+    };
+    var paso = function () {
+      var sigue = false;
+      ['p', 'mx', 'my'].forEach(function (k) {
+        var d = meta[k] - va[k];
+        if (Math.abs(d) > 0.0005) { va[k] += d * 0.12; sigue = true; } else va[k] = meta[k];
+      });
+      escena.style.setProperty('--p', va.p.toFixed(4));
+      escena.style.setProperty('--mx', va.mx.toFixed(3));
+      escena.style.setProperty('--my', va.my.toFixed(3));
+      if (sigue) requestAnimationFrame(paso); else girando = false;
+    };
+    var mover2 = function () { medir(); if (!girando) { girando = true; requestAnimationFrame(paso); } };
+    window.addEventListener('scroll', mover2, { passive: true });
+    window.addEventListener('resize', mover2);
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      window.addEventListener('pointermove', function (e) {
+        meta.mx = e.clientX / window.innerWidth * 2 - 1;
+        meta.my = e.clientY / window.innerHeight * 2 - 1;
+        if (!girando) { girando = true; requestAnimationFrame(paso); }
+      }, { passive: true });
+    }
+    medir(); va.p = meta.p; mover2();
+  }
+
   /* ---- Secciones apiladas: la página no parece bajar, cada sección sube desde abajo y tapa a la anterior ----
      Cada sección se queda pegada cuando su final llega al borde de abajo de la pantalla (las cortas, arriba del todo),
      y la siguiente sube por encima. La que queda debajo se aleja un poco y se oscurece mientras la tapan. */

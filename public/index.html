@@ -17,7 +17,7 @@
   <link rel="preload" href="fonts/blockw1g-extracn.woff2?v=1" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/blockw1g-condensed.woff2?v=1" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="css/estilos.css?v=50">
+  <link rel="stylesheet" href="css/estilos.css?v=66">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -59,75 +59,63 @@
   <main id="contenido">
 
     <!-- 1. Portada -->
-    <section class="portada" id="inicio">
-      <div class="decorado" aria-hidden="true">
-        <img class="forma forma--gira portada__asterisco" src="img/formas/asterisco_degradado_lima_azul.svg?v=1" alt="" aria-hidden="true">
-        <img class="forma portada__espiral" src="img/formas/muelle_blanco.svg?v=1" alt="" aria-hidden="true">
-        <img class="forma portada__destello" src="img/formas/estrella4_azul.svg?v=1" alt="" aria-hidden="true">
-      </div>
-
-      <div class="contenedor portada__rejilla">
-        <h1 class="solo-lectores">El festival más duro de España</h1>
-
-        <!-- Pieza animada del cartel (vídeo oficial "EL FESTIVAL MAS DURO DE ESPAÑA"). Se reproduce una vez
-             al entrar y se queda en la imagen final. Si el navegador no deja reproducirlo, o con
-             "reducir movimiento", js/app.js pone la imagen fija (data-foto). -->
-        <div class="cartelon" data-cartelon data-foto="img/festival-mas-duro.webp?v=1">
-          <video class="cartelon__video" autoplay muted playsinline preload="auto" poster="img/festival-mas-duro-inicio.webp?v=1" width="1080" height="1350" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback>
-            <source src="video/festival-mas-duro-movil.mp4?v=1" type="video/mp4" media="(max-width: 700px)">
-            <source src="video/festival-mas-duro.mp4?v=1" type="video/mp4">
-          </video>
-          <noscript><style>.cartelon__video { display: none; }</style><img class="cartelon__foto" src="img/festival-mas-duro.webp?v=1" alt="" width="1080" height="1350"></noscript>
+    <!-- 1. Portada: escena fija mientras se hace scroll (js/app.js, data-escena). Arriba mucho cielo con la venta y la
+         cuenta atrás flotando (entran por los lados); abajo el escenario del cartel en capas (parallax) y el titular
+         partido como en la pieza "El festival más duro": la primera parte detrás del escenario y "DE ESPAÑA" delante,
+         sobre el público. Capas sacadas de DISEÑOS/FDF27.psd (Mesa de trabajo 10), colocadas con sus medidas del PSD. -->
+    <section class="portada portada--escena" id="inicio" data-escena>
+      <div class="escena">
+        <div class="escena__cielo" aria-hidden="true"></div>
+        <div class="decorado escena__formas" aria-hidden="true">
+          <img class="forma escena__destello" src="img/formas/estrella4_azul.svg?v=1" alt="">
+          <img class="forma escena__muelle" src="img/formas/muelle_blanco.svg?v=1" alt="">
         </div>
 
-        <!-- Pieza de fechas, como una pieza del cartel: letras a todo el ancho sobre lima -->
-        <aside class="fecha" aria-label="Fechas y lugar" data-revela>
-          <p class="fecha__nota">FDF 2027</p>
-          <p class="titular titular--azul fecha__titular" data-ajusta>
-            <span class="solo-lectores">30 y 31 de julio de 2027, Villalpardo</span>
-            <!-- En móvil la fecha va en una línea, para que todo entre en la primera pantalla; en escritorio, en dos -->
-            <span class="linea fecha__dia fecha__dia--una" aria-hidden="true" style="--i:0">30 Y 31 DE JULIO</span>
-            <span class="linea fecha__dia fecha__dia--dos" aria-hidden="true" style="--i:0">30 Y 31</span>
-            <span class="linea fecha__dia fecha__dia--dos fecha__mes" aria-hidden="true" style="--i:1">DE JULIO</span>
-            <span class="linea fecha__lugar" aria-hidden="true" style="--i:2">VILLALPARDO</span>
-          </p>
-        </aside>
+        <h1 class="solo-lectores">El festival más duro de España. 30 y 31 de julio de 2027, Villalpardo</h1>
 
-        <!-- Pieza de la cuenta atrás. En escritorio, letras de cartel: los días en grande y debajo horas, minutos
-             y segundos. En móvil, una sola línea pegada a la pieza de fechas. Sin casillas. -->
-        <div class="cuenta" id="cuenta" role="timer" aria-label="Cuenta atrás hasta el festival" data-revela>
-          <div class="cuenta__pieza" aria-hidden="true">
-            <p class="fecha__nota cuenta__nota">Faltan</p>
-            <p class="titular titular--lima cuenta__titular" data-ajusta>
-              <span class="linea" style="--i:3" data-unidad="dias" data-plano>000</span>
-              <span class="linea" style="--i:4">DÍAS</span>
-            </p>
-            <p class="cuenta__resto">
-              <span class="cuenta__tramo"><span class="cuenta__num" data-unidad="horas">00</span><span class="cuenta__nombre">h</span></span>
-              <span class="cuenta__tramo"><span class="cuenta__num" data-unidad="min">00</span><span class="cuenta__nombre">min</span></span>
-              <span class="cuenta__tramo"><span class="cuenta__num" data-unidad="seg">00</span><span class="cuenta__nombre">s</span></span>
-            </p>
-          </div>
-          <div class="cuenta__franja" data-ajusta>
-            <p class="linea cuenta__linea" style="--i:3">
-              <span class="cuenta__falta">Faltan</span>
-              <span class="cuenta__tramo"><span class="cuenta__num" data-unidad="dias">000</span><span class="cuenta__nombre">días</span></span>
-              <span class="cuenta__tramo"><span class="cuenta__num" data-unidad="horas">00</span><span class="cuenta__nombre">h</span></span>
-              <span class="cuenta__tramo"><span class="cuenta__num" data-unidad="min">00</span><span class="cuenta__nombre">min</span></span>
-              <span class="cuenta__tramo"><span class="cuenta__num" data-unidad="seg">00</span><span class="cuenta__nombre">s</span></span>
-            </p>
-          </div>
+        <!-- En escritorio, en una línea; en móvil, en dos -->
+        <p class="titular titular--blanco escena__titular escena__titular--arriba" data-ajusta data-revela aria-hidden="true">
+          <span class="linea escena__una" style="--i:0">EL FESTIVAL MÁS DURO</span>
+          <span class="linea escena__dos" style="--i:0">EL FESTIVAL</span>
+          <span class="linea escena__dos" style="--i:1">MÁS DURO</span>
+        </p>
+
+        <div class="escena__escenario" aria-hidden="true">
+          <picture class="escena__resplandor">
+            <source media="(max-width: 700px)" srcset="img/portada/resplandor-movil.webp?v=2">
+            <img src="img/portada/resplandor.webp?v=2" alt="" width="1820" height="633">
+          </picture>
+          <picture class="escena__foto">
+            <source media="(max-width: 700px)" srcset="img/portada/escenario-movil.webp?v=2">
+            <img src="img/portada/escenario.webp?v=2" alt="" width="1997" height="1084" fetchpriority="high">
+          </picture>
         </div>
 
-        <!-- Pieza de venta: cuándo salen las entradas y el botón de comprar. En móvil cierra la columna; en escritorio
-             es una franja bajo las tres piezas. Al abrir la venta hay que quitar la fecha (ver PENDIENTES.md) -->
-        <aside class="pventa" aria-label="Venta de entradas">
-          <p class="titular titular--lima pventa__titular" data-ajusta>
-            <span class="solo-lectores">Entradas a la venta el lunes 14 a las 19:00 h</span>
-            <span class="linea" aria-hidden="true" style="--i:0">A LA VENTA</span>
-            <span class="linea pventa__cuando" aria-hidden="true" style="--i:1">LUNES 14 A LAS 19:00H</span>
-          </p>
-          <a class="boton boton--lima boton--ancho" href="entradas/">Comprar entradas</a>
+        <p class="titular titular--blanco escena__titular escena__titular--abajo" data-ajusta data-revela aria-hidden="true">
+          <span class="linea" style="--i:2">DE ESPAÑA</span>
+        </p>
+        <p class="escena__pie" aria-hidden="true"><span>30 y 31 julio</span><span>Villalpardo</span></p>
+
+        <!-- Venta y cuenta atrás juntas en un solo grupo con forma de entrada (troquel con muescas y líneas de corte):
+             venta | cuenta atrás | botón. Cae desde arriba cuando termina de salir el titular. Sin casillas. -->
+        <aside class="pase" aria-label="Venta de entradas">
+          <div class="pase__dentro">
+            <img class="pase__pegatina" src="img/formas/asterisco_degradado_lima_azul.svg?v=1" alt="" aria-hidden="true">
+            <div class="pase__venta">
+              <p class="pase__titular">A la venta</p>
+              <p class="pase__cuando"><span class="solo-lectores">Entradas a la venta el </span>Lunes 14 · 19:00h</p>
+            </div>
+            <div class="pase__cuenta" id="cuenta" role="timer" aria-label="Cuenta atrás hasta el festival">
+              <p class="pase__nota">Faltan</p>
+              <p class="pase__dias"><span data-unidad="dias" data-plano>000</span><span class="pase__unidad">días</span></p>
+              <p class="pase__resto">
+                <span class="cuenta__tramo"><span class="cuenta__num" data-unidad="horas">00</span><span class="cuenta__nombre">h</span></span>
+                <span class="cuenta__tramo"><span class="cuenta__num" data-unidad="min">00</span><span class="cuenta__nombre">m</span></span>
+                <span class="cuenta__tramo"><span class="cuenta__num" data-unidad="seg">00</span><span class="cuenta__nombre">s</span></span>
+              </p>
+            </div>
+            <a class="boton boton--lima pase__boton" href="entradas/">Comprar entradas<svg class="boton__icono" aria-hidden="true"><use href="#f-flecha"/></svg></a>
+          </div>
         </aside>
       </div>
     </section>
@@ -544,7 +532,7 @@
     </div>
   </footer>
 
-  <script src="js/app.js?v=21" defer></script>
+  <script src="js/app.js?v=23" defer></script>
   <!-- Muro de ediciones anteriores con relieve. Sin WebGL o con "reducir movimiento" se queda el muro normal -->
   <script src="js/cresta.js?v=10" defer></script>
 </body>
